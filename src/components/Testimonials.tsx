@@ -24,6 +24,12 @@ export const testimonials = [
     role: "Founder, Umbaji",
     gradient: "from-gray-900 to-black",
   },
+  {
+    quote: "We are pushing my dear! Udeme tells me great things about your work, pls keep it up!",
+    author: "Amin Sheikh",
+    role: "Co-founder, Demz",
+    gradient: "from-purple-600 to-indigo-700",
+  },
 ];
 
 const Testimonials = () => {
