@@ -69,6 +69,8 @@ export default function AppOrganizer({ storageKey, defaults, mobile = false, onL
   }, [mobile, hideControls]);
   const folderBounds = useRef<HTMLDivElement>(null);
   const draggingFromFolder = useRef(false);
+  // The folder closes mid-drag and unmounts the dragged tile, so its origin is remembered here.
+  const dragSource = useRef<{ folderId?: string; appId?: string }>({});
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
     useSensor(TouchSensor, { activationConstraint: editing ? { distance: 5 } : { delay: 450, tolerance: 8 } }),
@@ -89,8 +91,7 @@ export default function AppOrganizer({ storageKey, defaults, mobile = false, onL
     lastDragEnd.current = Date.now();
     setActive(null);
     if (!event.over) return;
-    const sourceFolder = event.active.data.current?.folderId as string | undefined;
-    const sourceApp = event.active.data.current?.appId as string | undefined;
+    const { folderId: sourceFolder, appId: sourceApp } = dragSource.current;
     if (sourceFolder && !draggingFromFolder.current) return;
     const sourceId = sourceApp ? `extracted:${sourceApp}` : String(event.active.id);
     const zone = event.over.data.current?.zone as string | undefined;
@@ -118,13 +119,13 @@ export default function AppOrganizer({ storageKey, defaults, mobile = false, onL
       <DndContext sensors={sensors} collisionDetection={(args) => {
         const hits = pointerWithin(args);
         return (hits.length ? hits : rectIntersection(args)).sort((a, b) => Number(String(a.id).startsWith("zone:")) - Number(String(b.id).startsWith("zone:")));
-      }} onDragStart={({ active: item }) => { draggingFromFolder.current = false; setActive(String(item.id)); setEditing(true); }} onDragMove={({ active: item }) => {
+      }} onDragStart={({ active: item }) => { draggingFromFolder.current = false; dragSource.current = { folderId: item.data.current?.folderId as string | undefined, appId: item.data.current?.appId as string | undefined }; setActive(String(item.id)); setEditing(true); }} onDragMove={({ active: item }) => {
         const rect = item.rect.current.translated;
         if (!rect) return;
         const bounds = folderBounds.current?.getBoundingClientRect();
         const x = rect.left + rect.width / 2;
         const y = rect.top + rect.height / 2;
-        if (item.data.current?.folderId && bounds && (x < bounds.left - 10 || x > bounds.right + 10 || y < bounds.top - 10 || y > bounds.bottom + 10)) {
+        if (dragSource.current.folderId && bounds && (x < bounds.left - 10 || x > bounds.right + 10 || y < bounds.top - 10 || y > bounds.bottom + 10)) {
           draggingFromFolder.current = true;
           setFolderId(null);
         }
