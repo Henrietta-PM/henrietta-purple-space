@@ -33,7 +33,7 @@ const principles: Principle[] = [
     title: "Include side projects with real users",
     body: "Side projects prove initiative, especially when they have traction you can measure.",
     example:
-      "NYSC Attendance System, a cloud check-in platform for a public-sector agency: 7,400+ registered accounts across 5 CDS groups, 72,000+ recorded check-ins and 57 paying members.",
+      "NYSC Attendance System, a cloud check-in platform for a public-sector agency: 7,400+ registered accounts across 5 CDS groups, 90,600+ check-ins, 98 events and 57 paying members.",
   },
   {
     title: "Quantify before and after",

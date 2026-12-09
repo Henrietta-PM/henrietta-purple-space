@@ -42,15 +42,18 @@ describe("owner-confirmed product metrics", () => {
     const mykopa = projectsData.find((project) => project.link === "https://mykopa.app");
     expect(mykopa?.outcome).toEqual(expect.arrayContaining([
       "7,415 registered member accounts, with 7,458 member profiles managed across 5 CDS groups",
-      "72,644 attendance check-ins recorded from 6,862 distinct members",
-      "233 event-day occurrences tracked, with 59,987 check-ins marked cleared",
+      "90,600+ check-ins",
+      "98 events",
+      "6,862 distinct members checked in, with 59,987 check-ins marked cleared",
       "503 member reports recorded",
     ]));
     const text = JSON.stringify(mykopa);
     expect(text).toContain("57 distinct members recorded as paid");
     expect(text).toContain("not in overall page speed");
-    expect(text).not.toContain("90,600");
-    expect(text).not.toContain("98 events");
+    expect(text).not.toContain("72,644");
+    expect(text).not.toContain("128,180");
+    expect(text).not.toContain("3,200 daily active");
+    expect(text).not.toContain("233 event-day");
   });
 
   it("keeps Targett's recorded totals separate from the reported 36% outcome", () => {
