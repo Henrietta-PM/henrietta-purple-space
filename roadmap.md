@@ -36,3 +36,5 @@
 - [x] Add shared Safari with project website links, visual guided tours and safe blocked-site fallback; verified Sally live inside Safari, Mac back/minimized restoration, preserved Projects selection and phone ProxyMedicine fallback/tour. Navigation and saved-layout tests passed.
 - [x] Correct Safari using Apple's Safari user-guide references: official icon asset, single Mac toolbar, iOS Compact bar, page menu and tab overview. Verified live Sally on both sizes, tab switching, address navigation and tests. Hosted icon verified; local asset gateway does not serve it. Pixel-exact/native Safari equivalence is not claimed.
 - [x] Update ProxyMedicine, mykopa.app and Targett figures and the Targett link everywhere from the owner's list; four metric tests passed. Blocked: the downloadable CV PDF still has old figures and needs a new file from the owner.
+
+- [x] Desktop apps snap into aligned rows and columns when dropped, clear of widgets and the Dock

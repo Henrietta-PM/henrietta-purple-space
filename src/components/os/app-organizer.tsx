@@ -102,13 +102,25 @@ export default function AppOrganizer({ storageKey, defaults, mobile = false, onL
     const centerX = translated ? translated.left + translated.width / 2 : 0;
     const centerY = translated ? translated.top + translated.height / 2 : 0;
     const group = Boolean(targetId && centerX > targetRect.left + targetRect.width * .22 && centerX < targetRect.right - targetRect.width * .22 && centerY > targetRect.top + targetRect.height * .15 && centerY < targetRect.bottom - targetRect.height * .15);
+    // Pin the icons still in their default spots so they do not reflow when a neighbour moves.
+    const freeZone = document.querySelector<HTMLElement>(".os-free-zone");
+    const pinned = new Map<string, { x: number; y: number }>();
+    if (!mobile && zone === "desktop" && freeZone) {
+      const area = freeZone.getBoundingClientRect();
+      freeZone.querySelectorAll<HTMLElement>(".os-tile-slot").forEach((slot) => {
+        const rect = slot.getBoundingClientRect();
+        if (slot.dataset.tileId) pinned.set(slot.dataset.tileId, { x: Math.max(0, Math.min(1, (rect.left - area.left) / Math.max(1, area.width - 88))), y: Math.max(0, Math.min(1, (rect.top - area.top) / Math.max(1, area.height - 90))) });
+      });
+    }
     setLayout((current) => {
       const extracted = sourceFolder && sourceApp ? extractApp(current, sourceFolder, sourceApp) : current;
       let next = moveTile(extracted, sourceId, zone, targetId, sourceFolder ? false : group, appCatalog);
-      if (!mobile && zone === "desktop" && !targetId && translated) {
-        const x = Math.max(0, Math.min(1, (translated.left - targetRect.left) / Math.max(1, targetRect.width - 88)));
-        const y = Math.max(0, Math.min(1, (translated.top - targetRect.top) / Math.max(1, targetRect.height - 90)));
-        next = { ...next, desktop: next.desktop.map((tile) => tile.id === sourceId ? { ...tile, position: { x, y } } : tile) };
+      const zoneRect = freeZone?.getBoundingClientRect();
+      if (!mobile && zone === "desktop" && !group && translated && zoneRect) {
+        const spot = snapToGrid(translated.left, translated.top, zoneRect, sourceId);
+        const x = Math.max(0, Math.min(1, (spot.left - zoneRect.left) / Math.max(1, zoneRect.width - 88)));
+        const y = Math.max(0, Math.min(1, (spot.top - zoneRect.top) / Math.max(1, zoneRect.height - 90)));
+        next = { ...next, desktop: next.desktop.map((tile) => tile.id === sourceId ? { ...tile, position: { x, y } } : tile.position ? tile : { ...tile, position: pinned.get(tile.id) }) };
       }
       return next;
     });
@@ -158,6 +170,31 @@ export default function AppOrganizer({ storageKey, defaults, mobile = false, onL
   );
 }
 
+// Desktop icons snap to the same rows and columns the default icons use, so neighbours line up
+// side by side. A drop goes to the nearest cell that is free and clear of the widgets.
+function snapToGrid(left: number, top: number, zone: { left: number; top: number; width: number; height: number }, sourceId: string) {
+  const columns = Math.max(1, Math.floor((zone.width - 108) / 100) + 1);
+  const rows = Math.max(1, Math.min(6, Math.floor((zone.height - 114) / 96) + 1));
+  const widgets = document.querySelector(".mac-widgets")?.getBoundingClientRect();
+  const taken = Array.from(document.querySelectorAll<HTMLElement>(".os-free-zone .os-tile-slot"))
+    .filter((slot) => slot.dataset.tileId !== sourceId)
+    .map((slot) => slot.getBoundingClientRect());
+  let best = { left, top };
+  let bestDistance = Infinity;
+  for (let column = 0; column < columns; column += 1) {
+    for (let row = 0; row < rows; row += 1) {
+      const cellLeft = zone.left + zone.width - 108 - column * 100;
+      const cellTop = zone.top + 24 + row * 96;
+      const overWidgets = widgets && cellLeft + 88 > widgets.left - 8 && cellLeft < widgets.right + 8 && cellTop + 90 > widgets.top - 8 && cellTop < widgets.bottom + 8;
+      const occupied = taken.some((rect) => Math.abs(rect.left - cellLeft) < 50 && Math.abs(rect.top - cellTop) < 48);
+      if (overWidgets || occupied) continue;
+      const distance = Math.hypot(cellLeft - left, cellTop - top);
+      if (distance < bestDistance) { bestDistance = distance; best = { left: cellLeft, top: cellTop }; }
+    }
+  }
+  return best;
+}
+
 function FolderApp({ app, folderId }: { app: OrganizedApp; folderId: string }) {
   const context = useContext(OrganizationContext);
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: `folder-app:${app.id}`, data: { folderId, appId: app.id } });
@@ -171,14 +208,14 @@ function TileIcon({ tile }: { tile: AppTile }) {
   return <span className="os-folder-icon">{tile.apps.slice(0, 9).map((id) => <span key={id}>{appCatalog.find((app) => app.id === id)?.icon}</span>)}</span>;
 }
 
-function MovableTile({ tile, zone, index, desktop }: { tile: AppTile; zone: string; index: number; desktop: boolean }) {
+function MovableTile({ tile, zone, index, desktop, rows }: { tile: AppTile; zone: string; index: number; desktop: boolean; rows: number }) {
   const context = useContext(OrganizationContext);
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: tile.id });
   const { setNodeRef: dropRef, isOver } = useDroppable({ id: `tile:${tile.id}`, data: { zone, tileId: tile.id } });
   if (!context) return null;
   const app = appCatalog.find((item) => item.id === tile.apps[0]);
   const name = tile.apps.length > 1 ? tile.name ?? "Apps" : app?.name ?? "App";
-  return <div ref={dropRef} className={`os-tile-slot ${isOver && context.active !== tile.id ? "drop-target" : ""} ${desktop ? "free-position" : ""}`} style={desktop ? { left: tile.position ? `calc(${tile.position.x * 100}% - ${tile.position.x * 88}px)` : `calc(100% - ${108 + Math.floor(index / 6) * 100}px)`, top: tile.position ? `calc(${tile.position.y * 100}% - ${tile.position.y * 90}px)` : 24 + (index % 6) * 96 } : undefined}>
+  return <div ref={dropRef} data-tile-id={tile.id} className={`os-tile-slot ${isOver && context.active !== tile.id ? "drop-target" : ""} ${desktop ? "free-position" : ""}`} style={desktop ? { left: tile.position ? `calc(${tile.position.x * 100}% - ${tile.position.x * 88}px)` : `calc(100% - ${108 + Math.floor(index / rows) * 100}px)`, top: tile.position ? `calc(${tile.position.y * 100}% - ${tile.position.y * 90}px)` : 24 + (index % rows) * 96 } : undefined}>
     <MotionButton ref={setNodeRef} variant="ghost" {...attributes} {...listeners} aria-label={name} title={zone === "dock" ? undefined : name} className={`os-organized-tile ${context.editing ? "editing" : ""} ${isDragging ? "dragging" : ""}`} whileTap={{ scale: .92 }} onDoubleClick={() => { if (desktop && app && tile.apps.length === 1) context.launch(app); }} onClick={(event) => {
       if (context.active) return;
       if (tile.apps.length > 1) context.openFolder(tile.id);
@@ -193,8 +230,20 @@ function MovableTile({ tile, zone, index, desktop }: { tile: AppTile; zone: stri
 export function AppZone({ zone, className, children, desktop = false }: { zone: string; className?: string; children?: ReactNode; desktop?: boolean }) {
   const context = useContext(OrganizationContext);
   const { setNodeRef, isOver } = useDroppable({ id: `zone:${zone}`, data: { zone } });
-  return <div ref={setNodeRef} className={`${className ?? ""} os-app-zone ${desktop ? "os-free-zone" : ""} ${isOver ? "zone-over" : ""}`} data-app-zone={zone}>
+  const zoneRef = useRef<HTMLDivElement | null>(null);
+  const [rows, setRows] = useState(6);
+  useEffect(() => {
+    const node = zoneRef.current;
+    if (!desktop || !node) return;
+    // Default icon columns hold only as many rows as fit above the Dock.
+    const measure = () => setRows(Math.max(1, Math.min(6, Math.floor((node.clientHeight - 114) / 96) + 1)));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [desktop]);
+  return <div ref={(node) => { zoneRef.current = node; setNodeRef(node); }} className={`${className ?? ""} os-app-zone ${desktop ? "os-free-zone" : ""} ${isOver ? "zone-over" : ""}`} data-app-zone={zone}>
     {children}
-    {context?.layout[zone]?.map((tile, index) => <Fragment key={tile.id}>{className?.includes("os-mac-dock-apps") && tile.apps[0] === "hire" && <span className="mac-dock-divider" aria-hidden="true" />}<MovableTile tile={tile} zone={zone} index={index} desktop={desktop} /></Fragment>)}
+    {context?.layout[zone]?.map((tile, index) => <Fragment key={tile.id}>{className?.includes("os-mac-dock-apps") && tile.apps[0] === "hire" && <span className="mac-dock-divider" aria-hidden="true" />}<MovableTile tile={tile} zone={zone} index={index} desktop={desktop} rows={rows} /></Fragment>)}
   </div>;
 }
