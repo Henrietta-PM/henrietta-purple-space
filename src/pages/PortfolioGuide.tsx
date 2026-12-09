@@ -38,7 +38,7 @@ const principles: Principle[] = [
   {
     title: "Quantify before and after",
     body: "A before and after number is the fastest way to prove your decisions worked.",
-    example: "Targett: raised an AI discoverability score from 44 to 98 in two weeks, with 50+ users running audits.",
+    example: "Targett: 41 registered accounts, 123 completed website scans across 43 domains and 1,004 recorded AI-provider checks.",
   },
   {
     title: "Keep it skimmable",
