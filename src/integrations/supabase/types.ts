@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -36,6 +37,7 @@ export type Database = {
           status: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           message: string
@@ -55,6 +57,7 @@ export type Database = {
           last_called_at: string
           request_key: string
         }
+        ComputedFields: never
         Insert: {
           last_called_at?: string
           request_key: string
@@ -70,6 +73,7 @@ export type Database = {
           ip: string
           last_called_at: string
         }
+        ComputedFields: never
         Insert: {
           ip: string
           last_called_at?: string
@@ -85,6 +89,7 @@ export type Database = {
           key: string
           last_called_at: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           last_called_at?: string
@@ -102,6 +107,7 @@ export type Database = {
           resolved_at: string | null
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -127,6 +133,7 @@ export type Database = {
           message: string
           photo_path: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delete_token_hash?: string | null
@@ -157,6 +164,7 @@ export type Database = {
           reason: string
           reporter_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
