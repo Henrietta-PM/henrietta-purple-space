@@ -92,18 +92,25 @@ export const sally: Project = {
   problem:
     "People have things to say about their work, but turning those moments into posts and keeping up with publishing takes time. A tool that generates text still leaves the person to schedule and publish it. It also needs to remember their voice instead of starting again every time.",
   whatIDid:
-    "I built and shipped Sally using AI tooling, and launched it in June 2026 with no ad spend. I shipped the LinkedIn and TikTok developer app integrations, Paddle billing and Resend lifecycle email first.\n\nThen I worked on the long-term memory layer using pgvector, so Sally could become more accurate about a person over months. I also specified an MCP server so external AI agents could use Sally directly.",
+    "I built and launched Sally on June 11, 2026 using AI tooling. By December 9, it had 54 members with no paid acquisition. I designed a voice-first setup that lets people see value before signing up, then built the flow from sharing a work story to drafting and publishing a post.\n\nI shipped the LinkedIn and TikTok developer app integrations, Paddle billing and Resend lifecycle email. I also launched Naira payments with Monnify for the Nigerian market, including recurring billing, discount codes and safeguards against wrong charges.\n\nI worked on long-term memory using pgvector and specified an MCP server so external AI agents could use Sally directly. I also built LinkedIn Wrapped: shareable recap cards made in the browser without storing anyone's data, with a dashboard to see how people move through it.",
   strategy: [
     "I started with publishing and billing. A tool that writes well but cannot publish or charge is a demo. LinkedIn, TikTok, Paddle and Resend went in early so the product could support the full journey, not just generate a post.",
     "I used pgvector for long-term memory because a personal brand manager should not forget the person between sessions. The point was to carry context forward over months, rather than asking someone to explain who they are each time.",
     "I specified the MCP server so external agents could drive Sally directly. That gives people a way to use it from another AI workflow instead of always coming back to the app.",
+    "I let people try the voice-first setup before signup. By December 9, 57% of members had used chat and 43% had shared a real work story. The drafting pipeline turned 63 stories into 180 LinkedIn and TikTok drafts, with 121 published.",
+    "First-week activation reached 59%, but 30-day retention was 6%. Getting people started was not the same as getting them to come back. I responded with consent-based story reminders, a value-first first-post setup and LinkedIn Wrapped. I am not claiming those changes have improved retention yet.",
   ],
   outcome: [
-    "Launched June 2026 with zero ad spend",
-    "Live LinkedIn and TikTok publishing, Paddle billing and Resend lifecycle email",
-    "pgvector memory layer and an MCP server for external agents",
+    "June 11 to December 9, 2026: 54 members in about 6 months with no paid acquisition",
+    "31 members (57%) used Sally chat, sending 478 messages",
+    "23 members (43%) shared work stories, with 63 stories in total",
+    "18 members (33%) connected LinkedIn or TikTok",
+    "180 posts drafted and 121 published (67%)",
+    "9 members published through Sally, averaging about 13 posts each",
+    "2 paying accounts so far",
+    "59% first-week activation and 6% 30-day retention",
   ],
-    stack: "LinkedIn and TikTok developer APIs, Paddle, Resend, pgvector, MCP.",
+    stack: "AI tooling, LinkedIn and TikTok developer APIs, Paddle, Monnify, Resend, pgvector, MCP.",
 };
 
 export const projectsData: Project[] = [

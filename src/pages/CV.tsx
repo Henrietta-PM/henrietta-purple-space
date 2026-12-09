@@ -107,7 +107,7 @@ export const timelineNodes = [
 export const selectedWork = [
   { name: "Targett", line: "Raised an AI discoverability score from 44 to 98 in two weeks, with 50+ users onboarded through consultative discovery." },
   { name: "NYSC Attendance System", line: "NYSC check-in and clearance, replacing a paper process. 7,400+ registered corps members, 90,600+ check-ins and 98 events." },
-  { name: "Sally", line: "AI personal brand manager with live LinkedIn and TikTok publishing. Launched June 2026 with zero ad spend. Scoped and shipped Paddle billing and Resend lifecycle email, and specified a pgvector long-term memory layer and an MCP server for external AI agents." },
+  { name: "Sally", line: "Built and launched an AI personal brand manager, reaching 54 members in about 6 months with no paid acquisition as of December 9, 2026. Turned 63 work stories into 180 drafts, with 121 published (67%). Shipped LinkedIn and TikTok publishing, Naira payments with Monnify and LinkedIn Wrapped. Reached 59% first-week activation; found 6% 30-day retention and responded with consent-based reminders and a value-first first-post setup." },
   { name: "VibeStack", line: "Design-system generator and prompt workspace for AI-built apps, shipped from zero to live solo using AI agents for prototyping, research and production code." },
 ];
 
