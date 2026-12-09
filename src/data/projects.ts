@@ -43,12 +43,13 @@ export const proxyMedicine: Project = {
     "I worked on subscriptions and pricing with engineering because the payment flow was part of the same problem. I also ran A/B tests on core tasks to check whether people could complete them, rather than judging the changes by how the screens looked.",
   ],
   outcome: [
-    "1,400 patients",
+    "2,060+ patients",
     "1,072 refill requests",
     "17 live consultations",
-    "Now running 20 to 30 encounters daily",
-    "Monthly consultations went from about 52 to 4.5x in 3 months",
-    "35% increase in conversion from the subscription and pricing work",
+    "Now running 25 to 30+ clinical encounters daily",
+    "Monthly consultations went from 2x in month 1 to 4.5x in 90 days",
+    "Paid orders grew 4.6x in 90 days, from 98 a month in August 2026 to 455 in October and 505 in November",
+    "Paid conversion grew from 3.6% to 11.2% of visitors",
     "40% lift in post-launch user satisfaction from A/B tests on core task completion flows",
     "Contributed to healthcare IP later licensed for $120,000, which became the foundation of StatWell MD",
   ],
@@ -58,7 +59,7 @@ export const proxyMedicine: Project = {
 export const targett: Project = {
   name: "Targett",
   tags: ["AI Search", "SEO"],
-  link: "https://targett-ai.lovable.app",
+  link: "https://targett-ai.lovable.app/dashboard",
   image: targettImage,
   isLive: false,
   overview:
@@ -74,6 +75,7 @@ export const targett: Project = {
   outcome: [
     "Raised an AI discoverability score from 44 to 98 in two weeks",
     "50+ users onboarded through consultative discovery",
+    "Organic search clicks up 36%",
     "Cut optimisation work from days to minutes",
   ],
     stack: "Lovable, Stripe, Resend, GitHub, WordPress, prompt and context engineering.",
@@ -163,7 +165,10 @@ export const projectsData: Project[] = [
       "I also added engagement features for the time people still spend waiting. Those features raised average session time, but they did not replace the main job of getting people checked in and cleared.",
     ],
     outcome: [
-      "6,831 registered users",
+      "7,400+ registered corps members",
+      "90,600+ check-ins",
+      "98 events",
+      "Live counts are public at mykopa.app/pcm",
       "128,180 visits in the last 90 days",
       "About 3,200 daily active users",
       "Same-day production fixes driven by log analysis",
