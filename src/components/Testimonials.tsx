@@ -26,7 +26,7 @@ export const testimonials: Array<{ quote: string; author: string; role: string; 
   },
   {
     quote: "We are pushing my dear! Udeme tells me great things about your work, pls keep it up!",
-    reply: "Awwnn. Thank you so much sir. Anything for Demz.",
+    reply: "Thank you so much sir. 🫡 Anything for Demz.",
     author: "Amin Sheikh",
     role: "Co-founder, Demz Analytics",
     gradient: "from-purple-600 to-indigo-700",
