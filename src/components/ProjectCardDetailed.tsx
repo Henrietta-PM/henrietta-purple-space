@@ -10,7 +10,7 @@ import {
   DrawerTrigger,
   DrawerClose,
 } from "@/components/ui/drawer";
-import type { Project } from "@/data/projects";
+import { getProjectSections, type Project } from "@/data/projects";
 
 interface ProjectCardDetailedProps {
   project: Project;
@@ -32,8 +32,8 @@ const BulletList = ({ items }: { items: string[] }) => (
 );
 
 const ProjectCardDetailed = ({ project }: ProjectCardDetailedProps) => {
-  const { name, tags, image, link, isLive, overview, problem, whatIDid, strategy, outcome, stack, responsibilities, achievements } =
-    project;
+  const { name, tags, image, link, isLive, overview, summary } = project;
+  const sections = getProjectSections(project);
   const { ref, opacity, translateY } = useScrollFade();
   const { ref: glowRef, glowIntensity } = useScrollGlow();
   const hasLink = link && link !== "#";
@@ -78,7 +78,7 @@ const ProjectCardDetailed = ({ project }: ProjectCardDetailedProps) => {
         <h3 className="text-3xl font-display font-bold mb-4 truncate" title={name}>
           {name}
         </h3>
-        <p className="text-muted-foreground mb-6 leading-relaxed text-sm line-clamp-3">{overview}</p>
+        <p className="text-muted-foreground mb-6 leading-relaxed text-sm line-clamp-3">{summary ?? overview}</p>
 
         <div className="flex flex-wrap gap-3 mt-auto">
           <Drawer>
@@ -125,50 +125,15 @@ const ProjectCardDetailed = ({ project }: ProjectCardDetailedProps) => {
                 )}
 
                 <div className="space-y-8">
-                  <Section title="What it is">
-                    <div className="space-y-4">{overview.split("\n\n").map((paragraph) => <p key={paragraph} className="text-muted-foreground leading-relaxed text-sm">{paragraph}</p>)}</div>
-                  </Section>
-                  {problem && (
-                    <Section title="The problem">
-                      <div className="space-y-4">{problem.split("\n\n").map((paragraph) => <p key={paragraph} className="text-muted-foreground leading-relaxed text-sm">{paragraph}</p>)}</div>
-                    </Section>
-                  )}
-                  {whatIDid && (
-                    <Section title="What I did">
-                      <div className="space-y-4">{whatIDid.split("\n\n").map((paragraph) => <p key={paragraph} className="text-muted-foreground leading-relaxed text-sm">{paragraph}</p>)}</div>
-                    </Section>
-                  )}
-                  {responsibilities && responsibilities.length > 0 && (
-                    <Section title="What I did">
-                      <BulletList items={responsibilities} />
-                    </Section>
-                  )}
-                  {strategy && strategy.length > 0 && (
-                    <Section title="The strategy">
+                  {sections.map((section) => (
+                    <Section key={section.title} title={section.title}>
                       <div className="space-y-4">
-                        {strategy.map((para, i) => (
-                          <p key={i} className="text-muted-foreground leading-relaxed text-sm">
-                            {para}
-                          </p>
-                        ))}
+                        {section.paragraphs?.map((paragraph) => <p key={paragraph} className="text-muted-foreground leading-relaxed text-sm">{paragraph}</p>)}
+                        {section.items && <BulletList items={section.items} />}
+                        {section.notes?.map((note) => <p key={note} className="text-muted-foreground leading-relaxed text-sm">{note}</p>)}
                       </div>
                     </Section>
-                  )}
-                  {outcome && outcome.length > 0 && (
-                    <Section title="Outcome">
-                      <BulletList items={outcome} />
-                    </Section>
-                  )}
-                  {achievements && achievements.length > 0 && (
-                    <Section title="Outcome">
-                      <BulletList items={achievements} />
-                    </Section>
-                  )}
-                  {stack && (
-                    <Section title="Stack and tools">
-                      <p className="text-muted-foreground leading-relaxed text-sm">{stack}</p>
-                    </Section>
-                  )}
+                  ))}
                 </div>
 
                 {hasLink && (

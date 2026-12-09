@@ -22,7 +22,28 @@ export interface Project {
   stack?: string;
   responsibilities?: string[];
   achievements?: string[];
+  summary?: string;
+  sections?: ProjectSection[];
 }
+
+export interface ProjectSection {
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+  notes?: string[];
+}
+
+export const getProjectSections = (project: Project): ProjectSection[] => {
+  const sections: ProjectSection[] = project.sections ?? [
+    { title: "What it is", paragraphs: project.overview.split("\n\n") },
+    { title: "The problem", paragraphs: project.problem?.split("\n\n") },
+    { title: "What I did", paragraphs: project.whatIDid?.split("\n\n") ?? project.responsibilities },
+    { title: "The strategy", paragraphs: project.strategy },
+    { title: "Outcome", items: project.outcome ?? project.achievements },
+    { title: "Stack and tools", paragraphs: project.stack ? [project.stack] : undefined },
+  ];
+  return sections.filter((section) => (section.paragraphs?.length ?? 0) + (section.items?.length ?? 0) > 0);
+};
 
 export const proxyMedicine: Project = {
   name: "ProxyMedicine",
@@ -63,22 +84,85 @@ export const targett: Project = {
   image: targettImage,
   isLive: false,
   overview:
-    "Targett is an AI-powered search optimization platform that helps businesses improve whether AI assistants recommend their product or website. Planned and built end to end on Lovable with Stripe payments, Resend emails and analytics integrated.",
-  problem:
-    "A business could find out that AI assistants were not recommending it and still not know what to do next. An audit alone did not solve that. The gap was between seeing the problem and making the changes, which could take an engineer several days.",
-  whatIDid: "I planned and built Targett end to end on Lovable, including Stripe payments, Resend email and analytics. I built the audit, gap detection and auto-fix flows, then added one-click publishing to GitHub and WordPress.\n\nI also onboarded 50+ users myself. I ran their audits with them and used those conversations to understand what they needed help with and decide what to work on next.",
-  strategy: [
-    "I did the early onboarding myself rather than relying only on a signup form. Running audits with users let me see the questions they asked and where they needed help. I used that feedback to set the roadmap while the product was already being used.",
-    "I worked on the prompts and context behind the recommendations, then A/B tested the audit, gap-detection and auto-fix features. I wanted to see which combination people actually completed, not just whether the product could produce a long report.",
-    "I did not want the work to stop at a report. One-click publishing to GitHub and WordPress meant users could apply the changes from the same flow. That is what took the work from days to minutes.",
+    "Targett is an AI search visibility platform that helps businesses assess website readiness, track brand mentions across AI providers, inspect answers and cited sources, and identify practical content improvements.",
+  summary:
+    "Targett is an AI search visibility platform with 41 registered accounts, 123 completed website scans across 43 domains, and 1,004 recorded AI-provider checks. Product improvements include approximately 97.5% lower optimized landing-page image weight, clearer ranking outcomes, and evidence-linked content actions.",
+  stack: "Lovable, Stripe, Resend, GitHub, WordPress, prompt and context engineering.",
+  sections: [
+    {
+      title: "Overview",
+      paragraphs: [
+        "Making AI search visibility measurable and actionable.",
+        "Targett is an AI search visibility platform that helps businesses assess website readiness, track brand mentions across AI providers, inspect answers and cited sources, and identify practical content improvements.",
+        "It connects website analysis, brand tracking, recommendations, and content tools in one product.",
+      ],
+    },
+    {
+      title: "The challenge",
+      paragraphs: [
+        "A technically strong website can still be absent from AI recommendations. Businesses need more than a score. They need to understand what was checked, what the AI actually said, and what they can investigate or improve next.",
+        "Targett needed to distinguish website readiness from actual brand visibility, make its measurements more accountable, and connect results to useful actions.",
+        "The public landing page also needed lighter assets without changing its visual presentation.",
+      ],
+    },
+    {
+      title: "The approach",
+      paragraphs: [
+        "The work focused on three priorities.",
+        "Trustworthy measurement. Distinguish successful checks, genuine non-mentions, and failed checks, and compare equivalent observations.",
+        "Actionable evidence. Connect inspectable AI answers and cited sources to question review and content-drafting actions.",
+        "Loading efficiency. Optimize landing-page images and load core authenticated pages only when needed.",
+      ],
+    },
+    {
+      title: "Measured results",
+      paragraphs: ["Targett's account and product records show these cumulative totals as of 9 December 2026."],
+      items: [
+        "41 registered accounts",
+        "39 accounts that completed onboarding",
+        "41 accounts with at least one completed scan",
+        "123 completed website scans",
+        "43 distinct domains successfully scanned",
+        "2,604 pages processed across completed scans",
+        "94 tracked questions",
+        "1,004 recorded AI-provider checks",
+        "3 accounts with AI-provider checks",
+        "11 content records",
+        "9 content records marked published",
+        "Approximately 97.5% lower optimized landing-page image weight, from approximately 830 KiB to 21 KiB at the same display sizes",
+      ],
+      notes: [
+        "These are cumulative recorded totals, not growth rates. Accounts may include internal or test accounts. Pages can be processed more than once across scans, and recorded AI checks include unsuccessful attempts.",
+        "Content marked published is a stored status, not an independent verification of every live article.",
+        "The image figure is a reduction in image data, not a measured 97.5% improvement in loading speed.",
+      ],
+    },
+    {
+      title: "Reported discoverability outcome",
+      paragraphs: [
+        "PR center tech reported a 36% increase in discoverability.",
+        "This is a user-reported outcome. The baseline, comparison period, metric definition and calculation have not yet been confirmed, so it is not presented as independently verified.",
+      ],
+    },
+    {
+      title: "Delivered capabilities",
+      paragraphs: [
+        "Brand-mention tracking across three AI providers. Centralized checks across ChatGPT, Perplexity and Gemini, with model and search-mode information so users can understand what each observation represents. API-based checks are not presented as identical to the consumer assistant experiences.",
+        "More accountable ranking reports. Failed AI checks are separated from successful answers that do not mention a brand. Trend comparisons use matching questions, models and search modes, rather than mixing unlike samples.",
+        "Brand identity beyond the domain. Editable brand names and aliases let tracking recognize a business by its actual identity, not just a name derived from its URL. For example, prxy.health can be identified as Proxymedicine or Proxy Medicine.",
+        "Evidence connected to next actions. Answer summaries show recommended brands, cited sources where available, and suggested next steps. Users can review tracked questions or begin a content draft around a specific question. These suggestions guide investigation rather than proving why an AI provider selected a competitor.",
+        "On-demand loading across six core pages. Dashboard, Settings, Content, Insights, Tracking and Recommendations load on demand, keeping their page code out of the initial landing-page load.",
+      ],
+    },
+    {
+      title: "Takeaway",
+      paragraphs: [
+        "Targett combines recorded early adoption with a measurable reduction in landing-page image weight. The product separates website readiness from actual brand mentions and connects AI-answer evidence to practical next actions.",
+        "Its demonstrated outcomes are cumulative product usage and reduced image data. The reported discoverability improvement is presented separately, while the delivered capabilities show how the product supports more accountable visibility analysis.",
+      ],
+    },
+    { title: "Stack and tools", paragraphs: ["Lovable, Stripe, Resend, GitHub, WordPress, prompt and context engineering."] },
   ],
-  outcome: [
-    "Raised an AI discoverability score from 44 to 98 in two weeks",
-    "50+ users onboarded through consultative discovery",
-    "Organic search clicks up 36%",
-    "Cut optimisation work from days to minutes",
-  ],
-    stack: "Lovable, Stripe, Resend, GitHub, WordPress, prompt and context engineering.",
 };
 
 export const sally: Project = {

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { friendlyError } from "@/lib/friendly-error";
-import { featuredProjects, projectsData, type Project } from "@/data/projects";
+import { featuredProjects, getProjectSections, projectsData, type Project } from "@/data/projects";
 import { resolveAddress, visitPage, type SafariPage } from "./safari-navigation";
 import { SafariWebsite } from "./safari-website";
 import "./safari-app.css";
@@ -23,14 +23,7 @@ function PageMenuGlyph() {
 function ProjectTour({ project, onWebsite }: { project: Project; onWebsite: () => void }) {
   const [chapter, setChapter] = useState(0);
   const reducedMotion = useReducedMotion();
-  const chapters = [
-    { title: project.name, label: "What it is", paragraphs: project.overview.split("\n\n") },
-    { title: "The problem", label: "The problem", paragraphs: project.problem?.split("\n\n") ?? [] },
-    { title: "What I did", label: "What I did", paragraphs: project.whatIDid?.split("\n\n") ?? project.responsibilities ?? [] },
-    { title: "The strategy", label: "The strategy", paragraphs: project.strategy ?? [] },
-    { title: "Outcome", label: "Outcome", paragraphs: project.outcome ?? project.achievements ?? [] },
-    { title: "Stack and tools", label: "Stack and tools", paragraphs: project.stack ? [project.stack] : [] },
-  ].filter((item) => item.paragraphs.length);
+  const chapters = getProjectSections(project).map((section, index) => ({ ...section, label: section.title, title: index === 0 ? project.name : section.title }));
   const current = chapters[chapter];
   if (!current) return null;
   return <article className="safari-tour">
@@ -38,7 +31,7 @@ function ProjectTour({ project, onWebsite }: { project: Project; onWebsite: () =
     <div className="safari-chapter">
       <AnimatePresence mode="wait"><motion.div key={chapter} initial={reducedMotion ? false : { opacity:0, y:12 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }} transition={{ duration:.16 }}>
         {chapter === 0 && <img className="safari-tour-image" src={project.image} alt={`${project.name} product preview`} />}
-        <div className="safari-story"><small>{String(chapter + 1).padStart(2,"0")} / {String(chapters.length).padStart(2,"0")} · {current.label}</small><h1>{current.title}</h1><div className={current.label === "Outcome" ? "safari-outcomes" : ""}>{current.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>
+        <div className="safari-story"><small>{String(chapter + 1).padStart(2,"0")} / {String(chapters.length).padStart(2,"0")} · {current.label}</small><h1>{current.title}</h1>{current.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{current.items && <div className="safari-outcomes">{current.items.map((item) => <p key={item}>{item}</p>)}</div>}{current.notes?.map((note) => <p key={note}>{note}</p>)}</div>
       </motion.div></AnimatePresence>
     </div>
     <footer className="safari-chapters"><Button variant="ghost" size="icon" aria-label="Previous tour chapter" disabled={chapter === 0} onClick={() => setChapter(chapter - 1)}><ChevronLeft /></Button><div>{chapters.map((item,index) => <Button variant="ghost" key={item.label} size="icon" aria-label={item.label} title={item.label} aria-current={chapter === index} onClick={() => setChapter(index)}><i /></Button>)}</div><Button variant="ghost" size="icon" aria-label="Next tour chapter" disabled={chapter === chapters.length - 1} onClick={() => setChapter(chapter + 1)}><ChevronRight /></Button></footer>
@@ -47,7 +40,7 @@ function ProjectTour({ project, onWebsite }: { project: Project; onWebsite: () =
 
 function SearchResults({ query, onOpen }: { query: string; onOpen: (project: Project) => void }) {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = projects.filter((item) => { const text = `${item.name} ${item.overview} ${item.stack ?? ""}`.toLowerCase(); return terms.some((term) => text.includes(term)); });
+  const matches = projects.filter((item) => { const text = `${item.name} ${item.overview} ${item.summary ?? ""} ${item.stack ?? ""}`.toLowerCase(); return terms.some((term) => text.includes(term)); });
   const webUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
   return <div className="safari-search">
     <h2>Results for "{query}"</h2>

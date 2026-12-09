@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import HeartModal from "@/components/HeartModal";
 import portrait from "@/assets/henrietta-portrait.jpg";
 import { Button } from "@/components/ui/button";
-import { featuredProjects, projectsData, type Project } from "@/data/projects";
+import { featuredProjects, getProjectSections, projectsData, type Project } from "@/data/projects";
 import sallyLogo from "@/assets/sally-logo.png";
 import appleCameraIcon from "@/assets/apple-camera-icon.jpg";
 import applePhotosIcon from "@/assets/apple-photos-icon.jpg";
@@ -105,14 +105,7 @@ function ActionBar({ children }: { children: ReactNode }) {
 }
 
 function ProjectDetail({ project, onBack, compact, onOpenSafari }: { project: Project; onBack: () => void; compact: boolean; onOpenSafari?: (url: string, projectName?: string, mode?: "tour" | "website") => void }) {
-  const sections = [
-    { title: "What it is", paragraphs: project.overview.split("\n\n") },
-    { title: "The problem", paragraphs: project.problem?.split("\n\n") ?? [] },
-    { title: "What I did", paragraphs: project.whatIDid?.split("\n\n") ?? project.responsibilities ?? [] },
-    { title: "The strategy", paragraphs: project.strategy || [] },
-    { title: "Outcome", paragraphs: project.outcome || project.achievements || [] },
-    { title: "Stack and tools", paragraphs: project.stack ? [project.stack] : [] },
-  ].filter((section) => section.paragraphs.length > 0);
+  const sections = getProjectSections(project);
 
   return (
     <div className="os-detail">
@@ -137,7 +130,7 @@ function ProjectDetail({ project, onBack, compact, onOpenSafari }: { project: Pr
       {sections.map((section) => (
         <section key={section.title} className="os-detail-section">
           <h3>{section.title}</h3>
-          {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {[...(section.paragraphs ?? []), ...(section.items ?? []), ...(section.notes ?? [])].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </section>
       ))}
       {compact && project.link !== "#" && (

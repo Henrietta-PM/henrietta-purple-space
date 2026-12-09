@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projectsData, proxyMedicine, sally, targett } from "./projects";
+import { getProjectSections, projectsData, proxyMedicine, sally, targett } from "./projects";
 import { lockNotices } from "@/components/os/lock-notices";
 
 describe("owner-confirmed product metrics", () => {
@@ -41,5 +41,23 @@ describe("owner-confirmed product metrics", () => {
   it("uses the current mykopa.app counts", () => {
     const mykopa = projectsData.find((project) => project.link === "https://mykopa.app");
     expect(mykopa?.outcome).toEqual(expect.arrayContaining(["7,400+ registered corps members", "90,600+ check-ins", "98 events"]));
+  });
+
+  it("keeps Targett's recorded totals separate from the reported 36% outcome", () => {
+    const sections = getProjectSections(targett);
+    const measured = sections.find((section) => section.title === "Measured results");
+    const reported = sections.find((section) => section.title === "Reported discoverability outcome");
+    expect(measured?.items).toEqual(expect.arrayContaining(["41 registered accounts", "123 completed website scans", "43 distinct domains successfully scanned", "1,004 recorded AI-provider checks"]));
+    expect(JSON.stringify(measured)).not.toContain("36%");
+    expect(reported?.paragraphs?.[0]).toBe("PR center tech reported a 36% increase in discoverability.");
+  });
+
+  it("makes no unconfirmed Targett claims", () => {
+    expect(JSON.stringify(targett)).not.toMatch(/days to minutes|50\+ users|paying|percentage-point|faster|A\/B/i);
+    expect(JSON.stringify(targett)).toContain("not a measured 97.5% improvement in loading speed");
+  });
+
+  it("still shows every standard section for other projects", () => {
+    expect(getProjectSections(proxyMedicine).map((section) => section.title)).toEqual(["What it is", "The problem", "What I did", "The strategy", "Outcome", "Stack and tools"]);
   });
 });
