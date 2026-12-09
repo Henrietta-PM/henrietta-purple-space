@@ -36,6 +36,7 @@
 .am-incoming::before { content:""; position:absolute; left:-6px; bottom:0; width:16px; height:18px; background:hsl(var(--messages-incoming)); border-bottom-right-radius:14px; }
 .am-incoming::after { content:""; position:absolute; left:-10px; bottom:-1px; width:10px; height:20px; background:hsl(var(--messages-paper)); border-bottom-right-radius:10px; }
 .am-person-role { color:hsl(var(--os-ink-soft)); font-size:12px; margin:8px 4px 0; }
+.am-person-reply { margin-top:12px; }
 .am-contact-details { background:hsl(var(--os-ink) / .05); padding:14px 16px; margin-bottom:20px; border-radius:16px; }
 .am-contact-details strong { display:block; font-size:16px; }.am-contact-details p { color:hsl(var(--os-ink-soft)); font-size:14px; margin-top:4px; }
 .am-mac .am-conversations { width:260px; flex-shrink:0; background:hsl(var(--os-sidebar) / .85); backdrop-filter:blur(28px); border-right:.5px solid hsl(var(--os-line)); }

@@ -195,6 +195,7 @@ export default function MessagesApp({ compact = false }: { compact?: boolean }) 
           {details && <div className="am-contact-details"><strong>{person.author}</strong><p>{person.role}</p></div>}
           <p className="am-incoming">{person.quote}</p>
           <p className="am-person-role">{person.role}</p>
+          {person.reply && <p className="am-outgoing am-person-reply">{person.reply}</p>}
         </>}
         {visitor && visitor.messages.map((message, index) => {
           const previous = visitor.messages[index - 1];

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { useScrollFade } from "@/hooks/use-scroll-fade";
 
-export const testimonials = [
+export const testimonials: Array<{ quote: string; author: string; role: string; gradient: string; reply?: string }> = [
   {
     quote: "I had the pleasure of working with Henrietta on Bloomie, where she served as Product Manager. Under her leadership, we successfully launched the MVP, a testament to her organized, user-focused approach and ability to deliver results under pressure. Henrietta is resourceful, calm under pressure, and deeply committed to building products that matter. I highly recommend her.",
     author: "Shile Owoka",
@@ -26,8 +26,9 @@ export const testimonials = [
   },
   {
     quote: "We are pushing my dear! Udeme tells me great things about your work, pls keep it up!",
+    reply: "Awwnn. Thank you so much sir. Anything for Demz.",
     author: "Amin Sheikh",
-    role: "Co-founder, Demz",
+    role: "Co-founder, Demz Analytics",
     gradient: "from-purple-600 to-indigo-700",
   },
 ];
