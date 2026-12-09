@@ -59,7 +59,7 @@ export const proxyMedicine: Project = {
 export const targett: Project = {
   name: "Targett",
   tags: ["AI Search", "SEO"],
-  link: "https://targett-ai.lovable.app/dashboard",
+  link: "https://targett-ai.lovable.app",
   image: targettImage,
   isLive: false,
   overview:

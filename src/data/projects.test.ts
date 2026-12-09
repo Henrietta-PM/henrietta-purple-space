@@ -16,7 +16,7 @@ describe("owner-confirmed product metrics", () => {
   });
 
   it("links Targett to its working dashboard", () => {
-    expect(targett.link).toBe("https://targett-ai.lovable.app/dashboard");
+    expect(targett.link).toBe("https://targett-ai.lovable.app");
     expect(JSON.stringify(projectsData)).not.toContain("targett.app");
   });
 
