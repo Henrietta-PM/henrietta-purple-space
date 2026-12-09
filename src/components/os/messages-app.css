@@ -60,8 +60,9 @@
 .am-thread-header .am-back,.am-thread-header .am-details { border-radius:50%; background:hsl(var(--apple-glass) / .8); box-shadow:var(--apple-shadow); }
 .am-phone .am-thread-header .am-details { width:40px; height:40px; }
 .am-thread-label { display:none; }.am-list-controls { gap:8px; justify-content:space-between; }
-.am-pinned { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; padding:8px 0 16px; border-bottom:.5px solid hsl(var(--os-line) / .5); }
-.am-pinned .am-pin { display:flex; flex-direction:column; gap:6px; height:auto; padding:6px 0; border-radius:16px; color:hsl(var(--os-ink)); white-space:nowrap; }
+.am-pinned { display:flex; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scrollbar-width:none; gap:8px; padding:8px 0 16px; border-bottom:.5px solid hsl(var(--os-line) / .5); }
+.am-pinned::-webkit-scrollbar { display:none; }
+.am-pinned .am-pin { flex:0 0 74px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:6px; height:auto; padding:6px 2px; border-radius:16px; color:hsl(var(--os-ink)); white-space:nowrap; }
 .am-pinned .am-pin.selected { background:hsl(var(--messages-blue) / .15); }
 .am-pinned .am-avatar { width:72px; height:72px; font-size:28px; }
 .am-mac .am-pinned .am-avatar { width:64px; height:64px; font-size:26px; }
@@ -101,8 +102,8 @@
 .am-filter-row { display:flex; justify-content:space-between; align-items:center; padding:10px 4px 2px; font-size:15px; color:hsl(var(--os-ink-soft)); }
 .am-filter-row .am-control { color:hsl(var(--messages-blue)); background:transparent; box-shadow:none; height:32px; }
 .am-phone .am-rows { padding:0 0 16px; }
-.am-phone .am-pinned { padding:18px 12px 20px; gap:4px; border-bottom:0; }
-.am-phone .am-pinned .am-pin { gap:8px; padding:0; }
+.am-phone .am-pinned { padding:18px 12px 20px; gap:8px; border-bottom:0; }
+.am-phone .am-pinned .am-pin { flex:0 0 96px; gap:8px; padding:0; }
 .am-phone .am-pinned .am-pin:hover { background:transparent; }
 .am-phone .am-pinned .am-avatar { width:88px; height:88px; font-size:36px; font-weight:600; }
 .am-phone .am-pin-name { font-size:13px; color:hsl(var(--os-ink-soft)); }
